@@ -182,7 +182,7 @@ describe('Issue #813: Vote Confirmation Dialog', () => {
     vi.mocked(useVoting).mockReturnValue({
       voteOnProposal: mockVoteOnProposal,
       isPending: false,
-    } as any)
+    })
 
     render(
       <QueryClientProvider client={queryClient}>

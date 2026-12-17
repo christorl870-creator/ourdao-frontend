@@ -154,14 +154,14 @@ describe('Issue #815: Members Search Functionality', () => {
     expect(screen.getByText('Bob Johnson')).toBeInTheDocument()
   })
 
-  it('should not show search input when loading', () => {
-    const { useMembers } = vi.mocked(await import('@/hooks/useDAO'))
-    useMembers.mockReturnValue({
+  it('should not show search input when loading', async () => {
+    const { useMembers } = await import('@/hooks/useDAO')
+    vi.mocked(useMembers).mockReturnValue({
       members: [],
       isLoading: true,
       isError: false,
       refetch: vi.fn(),
-    } as any)
+    })
 
     render(
       <QueryClientProvider client={queryClient}>
@@ -174,7 +174,7 @@ describe('Issue #815: Members Search Functionality', () => {
 
   it('should not show "Show more members" button when searching', async () => {
     // Mock more than 50 members to trigger pagination
-    const { useMembers } = vi.mocked(await import('@/hooks/useDAO'))
+    const { useMembers } = await import('@/hooks/useDAO')
     const manyMembers = Array.from({ length: 60 }, (_, i) => ({
       address: `GADDR${i}`,
       name: `Member ${i}`,
@@ -183,12 +183,12 @@ describe('Issue #815: Members Search Functionality', () => {
       has_active_loan: false,
     })) as BackendMember[]
 
-    useMembers.mockReturnValue({
+    vi.mocked(useMembers).mockReturnValue({
       members: manyMembers,
       isLoading: false,
       isError: false,
       refetch: vi.fn(),
-    } as any)
+    })
 
     render(
       <QueryClientProvider client={queryClient}>

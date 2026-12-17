@@ -76,7 +76,7 @@ describe('Issue #814: Loan Request Form Submit Button', () => {
       terms: null,
       isLoading: true,
       isError: false,
-    } as any)
+    })
 
     render(
       <QueryClientProvider client={queryClient}>
@@ -112,7 +112,7 @@ describe('Issue #814: Loan Request Form Submit Button', () => {
       },
       isLoading: false,
       isError: false,
-    } as any)
+    })
 
     render(
       <QueryClientProvider client={queryClient}>
@@ -144,7 +144,7 @@ describe('Issue #814: Loan Request Form Submit Button', () => {
       terms: null,
       isLoading: true,
       isError: false,
-    } as any)
+    })
 
     render(
       <QueryClientProvider client={queryClient}>
